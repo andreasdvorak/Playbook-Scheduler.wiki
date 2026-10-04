@@ -41,7 +41,8 @@ an explicit maximum; the Jinja2 and PyYAML dependencies do not.
 ```toml
 [project.optional-dependencies]
 dev = [
-    "pytest>=8",
+    "pylint>=4.1.2",
+    "pytest>=9.1.1",
     "ruff==0.16.10",
     "yamllint==1.38.0",
 ]
@@ -368,7 +369,34 @@ lines and the file name of the JSON record. `load_runs` adds that name as
 The output is the main contributor to the report size: stdout of each run of
 the last `retention_days` days, all in one file.
 
-## Ruff
+## Code Quality
+To garanty good code quality we use:
+
+ruff → Formatting and various style checks
+
+pylint → Architecture and code quality checks
+
+pytest → Tests
+
+yamllint → YAML files
+
+### pylint
+
+Python code linter
+
+```bash
+pylint $(git ls-files '*.py')
+```
+
+### pytest
+
+Run the python tests
+
+```bash
+pytest
+```
+
+### Ruff
 
 Check the code locally with Ruff:
 
@@ -390,7 +418,7 @@ Besides the default rules, `pyproject.toml` enables:
 
 Tests under `tests/` are exempt from both rules.
 
-## yamllint
+### yamllint
 
 Check the YAML files with yamllint:
 
@@ -407,6 +435,3 @@ python3 -m http.server 8000 --directory reports
 ```
 
 Then open in the Windows browser http://localhost:8000 . WSL2 does a forwarding of localhost to the Windows system.
-
-# Create Installation package
-
