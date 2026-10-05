@@ -2,35 +2,9 @@
 
 ## Create a release
 
-Create tag in the shell
+For the release number is used the semantic versioning: MAJOR.MINOR.PATCH
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-In GitHub do this
-
-Releases
-
-→ Create release
-
-Choose the tag v1.0.0
-
-Choose the title Version 1.0.0
-
-Description Initial release
-
-and Publish release
-
-What GitHub Action does
-
-* Checkout Code
-* Python installieren
-* Wheel bauen
-* Source Paket bauen
-* Paket prüfen
-* Upload zu PyPI
+The GitHub action python-publish creates the package and does the upload to PyPi
 
 These files are created
 - playbook_scheduler-1.0.0.tar.gz
@@ -45,4 +19,16 @@ pip install playbook-scheduler
 or to update
 ```bash
 pip install --upgrade playbook-scheduler
+```
+
+## Test PyPI
+
+To test the installation from test.pypi.org you need to do two installation because not all dependencies are available in test.pypi.org
+
+```bash
+python -m pip install --index-url https://pypi.org/simple/ \
+  "APScheduler>=3.10,<4" "Jinja2>=3.1" "PyYAML>=6.0"
+
+python -m pip install --index-url https://test.pypi.org/simple/ \
+  --no-deps playbook-scheduler
 ```
