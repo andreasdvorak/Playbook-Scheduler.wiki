@@ -21,6 +21,12 @@ or to update
 pip install --upgrade playbook-scheduler
 ```
 
+## toml version
+
+In the file pyproject.toml the version for the release needs to be set.
+
+version = "0.3.1"
+
 ## Test PyPI
 
 To test the installation from test.pypi.org you need to do two installation because not all dependencies are available in test.pypi.org
